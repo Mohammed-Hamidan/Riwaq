@@ -1,0 +1,4 @@
+---
+const { lang = 'ar' } = Astro.props; const isAr = lang === 'ar';
+---
+<footer class="site-footer"><div><a class="wordmark" href={`/${lang}/`}><span class="arch-mark"></span><span>RIWAQ</span></a><p>{isAr ? 'مساحات هادئة، مصمّمة حولك.' : 'Quiet spaces, shaped around you.'}</p></div><div class="footer-links"><a href={`/${lang}/projects/`}>{isAr ? 'الأعمال' : 'Projects'}</a><a href={`/${lang}/services/`}>{isAr ? 'الخدمات' : 'Services'}</a><a href={`/${lang}/about/`}>{isAr ? 'عن رواق' : 'About'}</a><a href={`/${lang}/contact/`}>{isAr ? 'تواصل' : 'Contact'}</a></div><div class="footer-meta"><span>Tripoli, Libya</span><a href="#top">{isAr ? 'العودة للأعلى ↑' : 'Back to top ↑'}</a><small>© 2024 RIWAQ · Concept website by APEX</small></div></footer>

@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro'; import Header from '../../components/Header.astro'; import Footer from '../../components/Footer.astro'; import { projects } from '../../data/projects'; import '../../styles/global.css';
+export function getStaticPaths(){return [{params:{lang:'ar'}},{params:{lang:'en'}}]};
+const { lang } = Astro.params; const isAr = lang === 'ar'; const t = isAr ? { title:'مساحات تشبه أصحابها.', intro:'العمارة تبدأ بفهم الإنسان.', introCopy:'نصمم أماكن هادئة، متصلة بمناخها وبإيقاع الحياة داخلها. من طرابلس، نعمل على تحويل الأفكار إلى مساحات لها حضورها الخاص.', about:'اكتشفوا رؤيتنا', selected:'أعمال مختارة', services:'ماذا نصنع', philosophy:'نؤمن أن أجمل التفاصيل\nهي التي تجعل المكان أقرب إليك.', cta:'لنصمّم مساحتك القادمة.', explore:'استكشف أعمالنا', location:'طرابلس، ليبيا', desc:'استوديو معماري في طرابلس، نبتكر مساحات تجمع بين بساطة التصميم ودفء التفاصيل.' } : { title:'Spaces shaped around you.', intro:'Architecture begins with understanding people.', introCopy:'We design quiet places connected to their climate and the rhythm of life within them. From Tripoli, we turn ideas into spaces with a presence of their own.', about:'Discover our approach', selected:'Selected work', services:'What we do', philosophy:'The finest details make\na space feel like yours.', cta:"Let's shape your next space.", explore:'Explore our work', location:'Tripoli, Libya', desc:'An architecture studio in Tripoli creating spaces defined by simplicity, warmth, and thoughtful detail.' };
+const villa = projects[0];
+const views = isAr ? ['الفناء وشجرة الزيتون','الواجهة','الرواق','المسبح'] : ['Olive courtyard','Villa façade','Stone arcade','Pool terrace'];
+---
+<Layout lang={lang} title={`RIWAQ — ${t.title}`} description={t.desc}><Header lang={lang} />
+<main id="top">
+  <section class="showcase">
+    <button class="panorama" data-view="0" aria-label={views[0]}>
+      <img src={villa.image} alt={views[0]} fetchpriority="high" />
+    </button>
+    <div class="villa-bar">
+      <div class="previews">
+        {villa.gallery.slice(1).map((src,i) => (
+          <button data-view={i+1} aria-label={views[i+1]}>
+            <img src={src} alt={views[i+1]} />
+          </button>
+        ))}
+      </div>
+      <div class="villa-name">
+        <h1>{isAr ? villa.titleAr : villa.titleEn}</h1>
+        <p>{t.location} &nbsp; · &nbsp; {villa.year}</p>
+      </div>
+      <a class="villa-link" href={`/${lang}/projects/${villa.slug}/`}>
+        {isAr ? 'اكتشف المشروع' : 'View project'} <span aria-hidden="true">{isAr?'↖':'↗'}</span>
+      </a>
+    </div>
+    <dialog class="viewer" aria-label={isAr?'صور المشروع':'Project images'}>
+      <img alt="" />
+      <div>
+        <button data-step="-1" aria-label={isAr?'السابق':'Previous'}>{isAr?'→':'←'}</button>
+        <span aria-live="polite"></span>
+        <button data-step="1" aria-label={isAr?'التالي':'Next'}>{isAr?'←':'→'}</button>
+        <button data-dismiss aria-label={isAr?'إغلاق':'Close'}>×</button>
+      </div>
+    </dialog>
+  </section>
+  <section class="section"><div class="container intro-grid"><div data-reveal class="reveal"><span class="eyebrow">{isAr?'01 / الاستوديو':'01 / The studio'}</span><h2 class="display">{t.intro}</h2><p class="intro-copy">{t.introCopy}</p><a class="text-link" href={`/${lang}/about/`}>{t.about} ↗</a></div><img class="detail-image reveal" data-reveal src={'/images/courtyard.webp'} alt={isAr ? 'شجرة زيتون في فناء حجري' : 'Olive tree in a sunlit limestone courtyard'} loading="lazy" /></div></section><section class="section" style="padding-top:20px"><div class="container"><div class="section-heading"><h2>{t.selected}</h2><span class="eyebrow">04 / 08</span></div><div class="projects-grid">{projects.slice(0,4).map((project)=><a class="project-card reveal" data-reveal href={`/${lang}/projects/${project.slug}/`}><div class="project-image"><img src={project.image} alt={isAr ? project.titleAr : project.titleEn} loading="lazy" /></div><div class="project-info"><span class="project-no">{project.no}</span><div><h3 class="project-title">{isAr ? project.titleAr : project.titleEn}</h3><p class="project-sub">{isAr ? project.categoryAr : project.categoryEn} · {isAr ? project.locationAr : project.locationEn}</p></div><span class="project-sub">{project.year}</span></div></a>)}</div></div></section><section class="section dark-section"><div class="container"><div class="section-heading"><h2>{t.services}</h2><span class="eyebrow" style="color:var(--sand)">03 / 04</span></div><div class="services-list">{(isAr ? ['التصميم المعماري','التصميم الداخلي','تنسيق المساحات الخارجية','الإشراف على التنفيذ'] : ['Architecture Design','Interior Design','Landscape Design','Project Supervision']).map((name,i)=><a class="service-row" href={`/${lang}/services/`}><span class="service-number">0{i+1}</span><span class="service-name">{name}</span><span class="service-desc">{isAr ? 'فكرة واضحة، تفاصيل مدروسة، ومكان يعيش معك.' : 'Clear ideas, considered details, and places that live with you.'}</span></a>)}</div></div></section><section class="philosophy"><img src={projects[6].image} alt={isAr ? 'منزل دافئ يطل على البحر' : 'Warm coastal home'} loading="lazy"/><div class="container"><span class="eyebrow" style="color:var(--sand)">{isAr?'04 / رؤيتنا':'04 / Our point of view'}</span><h2 class="display">{t.philosophy.split('\n').map((line)=><>{line}<br /></>)}</h2></div></section><section class="cta"><span class="eyebrow">{isAr?'تواصلوا معنا':'Start a conversation'}</span><h2 class="display">{t.cta}</h2><a class="text-link" href={`/${lang}/contact/`}>{isAr ? 'تحدثوا معنا' : 'Talk to us'} <span class="arrow">↗</span></a></section></main><Footer lang={lang} /></Layout>
+
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const photos = document.querySelectorAll<HTMLImageElement>('[data-view] img');
+  const full = viewer.querySelector('img')!;
+  let current = 0;
+  function show(index:number) {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    full.src = photo.src;
+    full.alt = photo.alt;
+    viewer.querySelector('span')!.textContent = photo.alt;
+  }
+  photos.forEach((photo,i) => photo.parentElement!.addEventListener('click', () => {
+    show(i);
+    viewer.showModal();
+  }));
+  viewer.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button =>
+    button.addEventListener('click', () => show(current + Number(button.dataset.step))));
+  viewer.querySelector('[data-dismiss]')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', event => {
+    const step = document.dir === 'rtl' ? -1 : 1;
+    if (event.key === 'ArrowRight') show(current + step);
+    if (event.key === 'ArrowLeft') show(current - step);
+  });
+</script>

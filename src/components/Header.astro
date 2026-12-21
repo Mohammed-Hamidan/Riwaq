@@ -1,0 +1,12 @@
+---
+const { lang = 'ar', overlay = false } = Astro.props; const isAr = lang === 'ar';
+const labels = isAr ? { home:'الرئيسية', projects:'الأعمال', services:'الخدمات', about:'عن رواق', contact:'تواصل معنا', menu:'القائمة' } : { home:'Home', projects:'Projects', services:'Services', about:'About', contact:'Contact', menu:'Menu' };
+---
+<header class:list={['site-header', { overlay }]} data-nav>
+  <a class="wordmark" href={`/${lang}/`} aria-label="RIWAQ home"><span class="arch-mark" aria-hidden="true"></span><span>RIWAQ</span></a>
+  <nav aria-label="Primary navigation">
+    <a href={`/${lang}/`}>{labels.home}</a><a href={`/${lang}/projects/`}>{labels.projects}</a><a href={`/${lang}/services/`}>{labels.services}</a><a href={`/${lang}/about/`}>{labels.about}</a><a href={`/${lang}/contact/`}>{labels.contact}</a>
+  </nav>
+  <div class="header-actions"><a class="lang-switch" href={!/^\/(ar|en)\//.test(Astro.url.pathname) ? "/en/" : isAr ? Astro.url.pathname.replace(/^\/ar/, '/en') : Astro.url.pathname.replace(/^\/en/, '/ar')}>{isAr ? 'EN' : 'عربي'}</a><button class="menu-toggle" data-menu-toggle aria-label={labels.menu}><span></span><span></span></button></div>
+  <div class="mobile-menu" data-menu><a href={`/${lang}/`}>{labels.home}</a><a href={`/${lang}/projects/`}>{labels.projects}</a><a href={`/${lang}/services/`}>{labels.services}</a><a href={`/${lang}/about/`}>{labels.about}</a><a href={`/${lang}/contact/`}>{labels.contact}</a></div>
+</header>

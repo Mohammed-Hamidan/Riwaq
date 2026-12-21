@@ -1,0 +1,26 @@
+---
+import Layout from '../../../layouts/Layout.astro'; import Header from '../../../components/Header.astro'; import Footer from '../../../components/Footer.astro'; import { projects } from '../../../data/projects'; import '../../../styles/global.css';
+export function getStaticPaths(){return [{params:{lang:'ar'}},{params:{lang:'en'}}]}; const {lang}=Astro.params; const isAr=lang==='ar';
+---
+<Layout lang={lang} title={isAr?'أعمالنا — رواق':'Projects — RIWAQ'}><Header lang={lang}/><main id="top" class="portfolio"><section class="page-intro container"><span class="eyebrow">{isAr ? 'رواق / أعمال مختارة' : 'RIWAQ / Selected work'}</span><h1>{isAr?'أعمالنا':'Projects'}</h1></section><section class="container"><div class="filter-bar">
+  {[
+    ['', 'الكل', 'All projects'],
+    ['Architecture', 'عمارة', 'Architecture'],
+    ['Interior Design', 'تصميم داخلي', 'Interiors'],
+    ['Commercial', 'تجاري', 'Commercial'],
+    ['Landscape', 'تنسيق حدائق', 'Landscape']
+  ].map(([filter, ar, en]) => <button data-filter={filter} class:list={{active: !filter}} aria-pressed={!filter}>{isAr ? ar : en}</button>)}
+</div><div class="listing-grid">{projects.map(project=><a data-category={project.categoryEn} class="project-card reveal" data-reveal href={`/${lang}/projects/${project.slug}/`}><div class="project-image"><img src={project.image} alt={isAr?project.titleAr:project.titleEn} loading="lazy"/></div><div class="project-info"><span class="project-no">{project.no}</span><div><h2 class="project-title">{isAr?project.titleAr:project.titleEn}</h2><p class="project-sub">{isAr?project.categoryAr:project.categoryEn} · {isAr?project.locationAr:project.locationEn}</p></div><span class="project-sub">{project.year}</span></div></a>)}</div></section><section class="cta"><h2 class="display">{isAr?'مساحة جديدة تبدأ بفكرة.':'A new space starts with an idea.'}</h2><a class="text-link" href={`/${lang}/contact/`}>{isAr?'شاركنا فكرتك':'Share your idea'} ↗</a></section></main><Footer lang={lang}/></Layout>
+
+<script is:inline>
+  const filters = document.querySelectorAll('[data-filter]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(item => {
+      item.classList.toggle('active', item === button);
+      item.setAttribute('aria-pressed', String(item === button));
+    });
+    document.querySelectorAll('[data-category]').forEach(card => {
+      card.hidden = !card.dataset.category.includes(button.dataset.filter);
+    });
+  }));
+</script>

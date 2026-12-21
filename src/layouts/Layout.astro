@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+const { lang = 'ar', title = 'رواق — استوديو معماري في طرابلس', description = 'استوديو رواق للعمارة والتصميم الداخلي في طرابلس، ليبيا.' } = Astro.props;
+const isAr = lang === 'ar';
+const path = Astro.url.pathname;
+const oppositePath = isAr ? path.replace(/^\/ar/, '/en') : path.replace(/^\/en/, '/ar');
+---
+<!doctype html>
+<html lang={lang} dir={isAr ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class={isAr ? 'is-ar' : undefined}>
+    <slot />
+    <script is:inline>
+      const nav = document.querySelector('[data-nav]');
+      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 32);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      document.querySelector('[data-menu-toggle]')?.addEventListener('click', () => document.querySelector('[data-menu]')?.classList.toggle('is-open'));
+      document.querySelectorAll('[data-reveal]').forEach((el) => { const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { el.classList.add('is-visible'); observer.disconnect(); } }, { threshold: .12 }); observer.observe(el); });
+      document.querySelectorAll('[data-lightbox]').forEach((el) => el.addEventListener('click', () => { const box = document.querySelector('[data-lightbox-modal]'); const image = box?.querySelector('img'); if (box && image) { image.src = el.getAttribute('data-lightbox'); box.classList.add('is-open'); box.setAttribute('aria-hidden', 'false'); } }));
+      document.querySelector('[data-lightbox-close]')?.addEventListener('click', () => { const box = document.querySelector('[data-lightbox-modal]'); box?.classList.remove('is-open'); box?.setAttribute('aria-hidden', 'true'); });
+      document.querySelector('[data-contact-form]')?.addEventListener('submit', (event) => { event.preventDefault(); const form = event.currentTarget; if (!form.checkValidity()) { form.classList.add('show-errors'); return; } document.querySelector('[data-demo-notice]')?.classList.add('is-visible'); form.reset(); });
+    </script>
+  </body>
+</html>
